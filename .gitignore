@@ -1,0 +1,15 @@
+/work/
+/native-egui/target/
+/native-egui/work/
+**/__pycache__/
+/.discord-native-egui.next
+/discord-native-egui
+/discord-captcha-helper
+/rea-stage4-remote-auth-evidence.json
+/evidence/
+/.env
+/.env.*
+
+/.discord-native-egui.next.*
+/.discord-captcha-helper.next
+/.discord-captcha-helper.next.*

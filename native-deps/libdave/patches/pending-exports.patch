@@ -1,0 +1,51 @@
+--- a/cpp/src/mls/session.cpp
++++ b/cpp/src/mls/session.cpp
+@@ -102,12 +102,12 @@
+ 
+ std::vector<uint8_t> Session::GetLastEpochAuthenticator() const noexcept
+ {
+-    if (!currentState_) {
+-        DISCORD_LOG(LS_ERROR) << "Cannot get epoch authenticator without an established MLS group";
+-        return {};
+-    }
+-
+-    return std::move(currentState_->epoch_authenticator().as_vec());
++    // Project extension: caller gates pending-group export on authenticated
++    // DAVE op21 transition_id=0 (whitepaper sole-member reset). Do not promote
++    // pending state: future initial Add proposals must remain at epoch zero.
++    const auto* exportState = currentState_ ? currentState_.get() : pendingGroupState_.get();
++    if (!exportState) return {};
++    return std::move(exportState->epoch_authenticator().as_vec());
+ }
+ 
+ void Session::SetExternalSender(const std::vector<uint8_t>& marshalledExternalSender) noexcept
+@@ -722,10 +722,11 @@
+ 
+ std::unique_ptr<IKeyRatchet> Session::GetKeyRatchet(std::string const& userId) const noexcept
+ {
+-    if (!currentState_) {
+-        DISCORD_LOG(LS_INFO) << "Cannot get key ratchet without an established MLS group";
+-        return nullptr;
+-    }
++    // Same gated pending-group export as the authenticator above. The pending
++    // MLS state stays pending; its genuine epoch-zero exporter supplies the
++    // sole-member media ratchet without inventing a Commit or plaintext mode.
++    const auto* exportState = currentState_ ? currentState_.get() : pendingGroupState_.get();
++    if (!exportState) return nullptr;
+ 
+     // change the string user ID to a little endian 64 bit user ID
+     auto u64userId = strtoull(userId.c_str(), nullptr, 10);
+@@ -734,11 +735,11 @@
+ 
+     // generate the base secret for the hash ratchet
+     auto baseSecret =
+-      currentState_->do_export(Session::USER_MEDIA_KEY_BASE_LABEL, userIdBytes, kAesGcm128KeyBytes);
++      exportState->do_export(Session::USER_MEDIA_KEY_BASE_LABEL, userIdBytes, kAesGcm128KeyBytes);
+ 
+     // this assumes the MLS ciphersuite produces a kAesGcm128KeyBytes sized key
+     // would need to be updated to a different ciphersuite if there's a future mismatch
+-    return std::make_unique<MlsKeyRatchet>(currentState_->cipher_suite(), std::move(baseSecret));
++    return std::make_unique<MlsKeyRatchet>(exportState->cipher_suite(), std::move(baseSecret));
+ }
+ 
+ void Session::GetPairwiseFingerprint(uint16_t version,

@@ -1,0 +1,16 @@
+{
+  "emoji_font": {
+    "source": "Installed Arch noto-fonts-emoji /usr/share/fonts/noto/NotoColorEmoji.ttf",
+    "license": "SIL OFL1.1",
+    "bytes": 10673480,
+    "sha256": "72a635cb3d2f3524c51620cdde406b217204e8a6a06c6a096ff8ed4b5fd6e27b",
+    "system_font_discovery": false,
+    "rendering": "fastframe-emoji background raster worker"
+  },
+  "icons": {
+    "source": "https://github.com/crmne/fastframe",
+    "revision": "b3cb8d04a75c2212aed4e9f950f0e0fdd5208a39",
+    "license": "MIT/ISC Lucide notices in LICENSES/"
+  },
+  "proprietary_assets_copied": false
+}

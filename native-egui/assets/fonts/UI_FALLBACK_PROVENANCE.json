@@ -1,0 +1,38 @@
+[
+  {
+    "file": "ui-symbols.ttf",
+    "source": "/usr/share/fonts/noto/NotoSansSymbols2-Regular.ttf",
+    "source_sha256": "c4a0a80f0041ce4be81e2478faad22776d23edb98ae3f0d19bd37044820ecf9d",
+    "sha256": "47fca4df8a74f17d2627beb2453e850d12fd32597eb57bd82e83ed0a26eddb51",
+    "bytes": 139796,
+    "transformation": "Renamed Unicode subset for UI symbols/punctuation; glyph outlines preserved",
+    "ranges": [
+      [
+        "0x2000",
+        "0x2bff"
+      ]
+    ]
+  },
+  {
+    "file": "ui-punctuation.otf",
+    "source": "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
+    "source_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "sha256": "b906d1c8625bcb905f505ae5a753a5ae0a19f011752fe92cfdd35f7aba496d90",
+    "bytes": 416516,
+    "transformation": "Renamed Unicode subset for UI symbols/punctuation; glyph outlines preserved",
+    "ranges": [
+      [
+        "0x370",
+        "0x52f"
+      ],
+      [
+        "0x2000",
+        "0x33ff"
+      ],
+      [
+        "0xff00",
+        "0xffef"
+      ]
+    ]
+  }
+]

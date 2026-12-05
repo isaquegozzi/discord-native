@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>REA V2 — offline fixture</title>
+  <style>
+    body { margin: 0; background: oklab(0.22 0.002 -0.007); color: #fff;
+      font-family: Arial, sans-serif; display: flex; }
+    nav { display: flex; width: 72px; flex-direction: column; padding: 8px;
+      gap: 8px; border-right: 1px solid #313338; }
+    aside { width: 240px; display: flex; flex-direction: column; gap: 8px;
+      background: #24252a; padding: 10px; }
+    main { flex: 1; padding: 12px; }
+    button { height: 40px; border-radius: 8px; border: 1px solid #585b61;
+      background: #35373e; color: #fff; transition: background .15s ease; }
+    button:hover,button:focus { background: #494d57; outline: 1px solid #8b94e8; }
+    button::before { content: '★'; font-size: 12px; margin-right: 3px; }
+    .composer { margin-top: 30px; padding: 8px 12px; border-radius: 8px;
+      background: #393b43; }
+    input { background: transparent; color: white; border: 0; width: 90%; }
+    .private-image { background: url('/fixture-private-image.png'); width: 40px; height: 40px; }
+  </style>
+</head>
+<body>
+  <nav><button aria-label="Botão sintético">A</button></nav>
+  <aside><button role="tab" aria-selected="true">Aba sintética</button>
+    <div class="private-image" aria-hidden="true"></div></aside>
+  <main><header>Conteúdo sintético</header>
+    <div class="composer"><input placeholder="Entrada sintética"></div>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="8" fill="#888"/></svg>
+    <canvas width="32" height="32"></canvas>
+  </main>
+</body>
+</html>

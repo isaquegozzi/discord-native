@@ -1,0 +1,58 @@
+[package]
+name = "discord-native-egui"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Native Discord protocol and UI research prototype"
+
+[dependencies]
+discord-native-media = { path = "crates/native-media" }
+libc = "0.2"
+eframe = { version = "=0.36.1", default-features = false, features = ["glow", "x11", "wayland", "default_fonts"] }
+egui = { version = "=0.36.1", features = ["serde"] }
+egui_extras = { version = "=0.36.1", default-features = false, features = ["svg"] }
+fastframe-icons = { git = "https://github.com/crmne/fastframe", rev = "b3cb8d04a75c2212aed4e9f950f0e0fdd5208a39" }
+fastframe-emoji = { git = "https://github.com/crmne/fastframe", rev = "b3cb8d04a75c2212aed4e9f950f0e0fdd5208a39" }
+fastframe-tray = { git = "https://github.com/crmne/fastframe", rev = "b3cb8d04a75c2212aed4e9f950f0e0fdd5208a39" }
+fastframe-text = { git = "https://github.com/crmne/fastframe", rev = "b3cb8d04a75c2212aed4e9f950f0e0fdd5208a39" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "process", "signal"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls", "multipart", "form", "query"] }
+axum = { version = "0.8", features = ["ws"] }
+ring = "=0.17.14"
+tokio-tungstenite = { version = "0.29", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+url = "2"
+thiserror = "2"
+cpal = "0.17"
+opus = "0.3"
+chacha20poly1305 = "0.10"
+png = "0.18"
+zeroize = { version = "1", features = ["derive"] }
+rsa = { version = "0.9", features = ["sha2"] }
+sha2 = { version = "0.10", features = ["oid"] }
+base64 = "0.22"
+qrcode = { version = "0.14", default-features = false }
+
+# The current chooser uses the XDG portal. Other targets fail explicitly.
+[target.'cfg(unix)'.dependencies]
+zbus = "=5.19.0"
+
+# Only targets with the configured native Secret Service backend may persist
+# sessions. Do not enable keyring's mock fallback on unsupported targets.
+[target.'cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd"))'.dependencies]
+keyring = { version = "3.6", features = ["sync-secret-service", "crypto-rust"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[workspace]
+
+# Independent MIT-licensed backend fix: hidden Wayland windows must continue
+# dispatching compositor pings even while frame callbacks are withheld.
+[patch.crates-io]
+eframe = { path = "vendor/eframe" }

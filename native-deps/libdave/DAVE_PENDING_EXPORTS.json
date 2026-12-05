@@ -1,0 +1,10 @@
+{
+  "upstream_revision": "8de72b1f8a2ac3c5a5270755bb8091a62e3c6169",
+  "extension_revision": 1,
+  "patch_sha256": "97cadce7fe63bf4f4fbe02682da95a411288842a723f3d21c36392c907868bf1",
+  "upstream_session_sha256": "14ea9a4c2e376b1b277622e47e3a187579474fefce9d93c1a205319294280d70",
+  "patched_session_sha256": "b735ec74b5b74738b907a05f1a2e8da7b95d91ce1825a2447549fa4516053946",
+  "archive_sha256": "ef85ca24b815c98e493d3cc6cc2e5ecb9d6d895b78fe3b6a125beae01ef0a412",
+  "authority": "independent project extension over public MIT reference; no official live runtime observed",
+  "contract": "https://daveprotocol.com/#sole-member-reset"
+}

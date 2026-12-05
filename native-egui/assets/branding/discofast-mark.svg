@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Standalone mark has no tile: at small sizes it reads as a friendly
+       face on the existing Discord-inspired background and rail. -->
+  <path d="M26 55C29 42 40 34 53 34H75C90 34 101 43 103 57L106 76C108 89 98 99 85 99H72L59 110L57 99H44C30 99 20 88 23 76L26 55Z" fill="#FCFCFF"/>
+  <path d="M43 37L49 27L59 35M82 36L92 28L94 45" fill="#FCFCFF" stroke="#FCFCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="49" cy="68" rx="7.3" ry="9.8" transform="rotate(-11 49 68)" fill="#5869ED"/>
+  <ellipse cx="80" cy="68" rx="7.3" ry="9.8" transform="rotate(11 80 68)" fill="#5869ED"/>
+  <path d="M56 85C61 89 68 89 73 85" fill="none" stroke="#5869ED" stroke-width="4" stroke-linecap="round"/>
+  <path d="M10 54H18M9 66H16" stroke="#DBDFFF" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>
+</svg>
